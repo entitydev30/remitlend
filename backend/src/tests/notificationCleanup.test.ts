@@ -2,6 +2,9 @@ import { jest } from '@jest/globals';
 
 // Use unstable_mockModule for robust ESM mocking of the connection module
 jest.unstable_mockModule('../db/connection.js', () => ({
+  // Imported by the dispute service; retain the real module's named export shape.
+  withTransaction: async <T>(fn: (client: { query: jest.Mock }) => Promise<T>): Promise<T> =>
+    fn({ query: jest.fn() }),
   withAdvisoryLock: async (_key: string, fn: () => Promise<unknown>) => fn(),
   query: jest.fn(),
   default: {
