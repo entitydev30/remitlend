@@ -8,6 +8,9 @@ const mockQuery: jest.MockedFunction<
 > = jest.fn();
 
 jest.unstable_mockModule('../db/connection.js', () => ({
+  // Imported by the dispute service; retain the real module's named export shape.
+  withTransaction: async <T>(fn: (client: { query: typeof mockQuery }) => Promise<T>): Promise<T> =>
+    fn({ query: mockQuery }),
   query: mockQuery,
   getClient: jest.fn(),
   withAdvisoryLock: jest.fn(),
