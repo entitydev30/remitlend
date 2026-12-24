@@ -52,7 +52,7 @@ export function startLoanDueCheckCron() {
       `);
 
         for (const loan of result.rows) {
-          const formattedAmount = Number(loan.amount) / 10_000_000;
+          const formattedAmount = (Number(loan.amount) / 10_000_000).toString();
           await notificationService.createNotification({
             userId: loan.address,
             type: 'repayment_due',
